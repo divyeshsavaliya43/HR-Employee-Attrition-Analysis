@@ -1,0 +1,22 @@
+Total Employees = COUNTROWS(employees)
+
+Employees Left =
+CALCULATE(
+    COUNTROWS(employees),
+    employees[Attrition] = "Yes"
+)
+
+Attrition Rate =
+DIVIDE([Employees Left], [Total Employees], 0)
+
+Attrition Rate % =
+[Attrition Rate] * 100
+
+Employees Stayed =
+CALCULATE(
+    COUNTROWS(employees),
+    employees[Attrition] = "No"
+)
+
+Average Monthly Income =
+AVERAGE(employees[MonthlyIncome])
